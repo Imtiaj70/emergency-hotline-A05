@@ -1,165 +1,53 @@
-## WELCOME TO ( সহজ সরল সিম্পল ) ASSIGNMENT-005
+## 1. What is the difference between getElementById, getElementsByClassName, and querySelector / querySelectorAll?
 
-### 📅 Deadline For 60 marks: 29th August, 2025 (11:59 pm ⏱️)
 
-### 📅 No Deadline For 50 marks
+Here is the basic differences between getElementById, getElementsByClassName, and querySelector / querySelectorAll -
 
-### 📅 Deadline For 30 marks: Any time after 29th August.
+* getElementById : Selects a single element bases on its unique id attribute. It returns a single Element object. If no element with the specified ID exits it returns null.
+* getElementsByClassName : Selects all elements that have a specific class name. Multiple elements can share the same class name. It returns live HTMLCollection of elements. Meaning "live" is its automatically updates if elements matching the class are addes or removed from the DOM. If there are no elements then it returns an empty HTMLCollection.
+* querySelector : Selects the first element that matches a specified CSS selector. Returns a single Element object or null if no element matches the selector.
+* querySelectorAll : Selects all elements that match a specified CSS selector. Its returns static NodeList of elements.
 
----
 
-## ✅ Main Requirements (50 Marks)
+## 2. How do you create and insert a new element into the DOM?
 
-### 1. Navbar
+Creating and inserting a new element into the DOM in javascript involves a few steps:
 
-- **Website name & logo** on the left as Figma
-- **Heart icon, coin count (default-100), and Copy Count** on the right as Figma
+Create the element - Use document.createElement(tagName) to create a new element node. Here tagName with replaced by HTML tag e.g "div", "p", "li".
 
----
+Insert the new element - Appends the new eleent as the last child of the parent element using appendChild(childElement) .
+parentElement.appendChild(newElement)
 
-### 2. Hero Section
 
-- **Background Gradient** in the Whole Section
-- **A Relevant Logo** at the top-center
-- **Section Title** in the center
-- **A Relevant Slogan** in the bottom Center
+## 3. What is Event Bubbling and how does it work?
 
----
+Event bubbling is a DOM event propagation mechanism where an event, like a click, first triggers on the innermost element or the target element and then bubbles up through its parent, grandparent and so on, all the way to the root of the document. This allows parent elements to also handle events that occur in their child elements and providing a powerful way for centralized event handling and management.
+Here all steps of how event bubbling works-
+* Event triggered - A user action or other event occurs on a specific element within the HTML structure such as click button inside a div.
+* Target phase - The event is initially directed to the element that triggered it, which is the target element.
+* Propagation upwards - After the target element handles the event, the event then bubbles up the DOM tree.
+* Ancestor Handling - Each parent element along the way has the opportunity to handler the event if an event handler is attached to it.
+* Reaches the root - This process continues until the event reaches the root the DOM tree.
 
-### 2. Main Section
 
-This Section will have layout as figma
+## 4. What is Event Delegation in JavaScript? Why is it useful?
 
-<table border=1 width="100%" cellpadding="50">
-<tr>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
- </tr>
- <tr>
-    <td colspan=9 >Card Section</td>
-    <td colspan=3>History Section</td>
- </tr>
-</table>
+Event delegration in js is a technique where a single event listener is attached to a parent element to manage events that occur on its child elements. It s a pattern to handle events efficiently. Instead off adding an event listener to each and every similar element, we can add an event listener to a parent element and call an event on a particular target using the .target property og the event object as a event.target
+Event delegation is very useful -
+* Efficiency
+* Dynamic Elements
+* Cleaner code
 
-### Emergency Hotline Section
 
-- **Show Minimum 6 cards**. Each card will contain:
-  - Icon or Image
-  - Relevant Name
-  - Relevant Name in English
-  - Hotline number for calling
-  - Category Badge
-  - 💗 icon at left
-  - **2 buttons** at the bottom: Copy and Call with icons as Figma
+  
 
-### History Section
+## 5. What is the difference between preventDefault() and stopPropagation() methods?
 
-- **A white Background** in the whole section
-- **History Title with icon** at the top-left as Figma
-- **Clear History Button** at the top-right as Figma
+preventDefauil() - It stops the default browser behavior of an event.
+Example :
+* Prevent a from submitting
+* Prevent a link from navigating
 
----
-
-### 3. Responsiveness (5 Marks)
-
-- Website should be fully **responsive for mobile devices** (implementation up to you)
-
----
-
-## Functionalities
-
-### 4. Heart Icons
-
-- Clicking on the 💗 **heart icon** of any card will increase the count in the Navbar
-
----
-
-### 5. Call Buttons
-
-- On clicking a card's **Call Button**, following actions will happen:
-  - Show an **alert** with a message including the service name and number
-  - Each call will **cut 20 coins**. Reduce Coin after each click.
-  - If coins are less than 20, show a relevant alert and terminate the process.
-  - Add this service into the **Call History section** with:
-    - Service name
-    - Service number
-
----
-
-### 5. Call History Section
-
-- Show all called services with name & number. This will empty initially. when call button clicked it will filled dynamically.
-- A **Clear History button** on the right
-- Clicking this button will remove all data from call history
-
----
-
-## Create Readme
-
-You have to create a `Readme.md` file. and write down following questions. Dont Try to copy paste from AI Tools. Just write what you know about these. If you don't know , then search , learn , understand and then write.
-
-### 6. Answer the following questions clearly:
-
-1. What is the difference between **getElementById, getElementsByClassName, and querySelector / querySelectorAll**?
-2. How do you **create and insert a new element into the DOM**?
-3. What is **Event Bubbling** and how does it work?
-4. What is **Event Delegation** in JavaScript? Why is it useful?
-5. What is the difference between **preventDefault() and stopPropagation()** methods?
-
----
-
-## 🧪 Challenges Part (10 Marks)
-
-- On clicking the **Copy button**, show an alert and **increase the copy count** (3 Marks)
-
-- Hotline number will be **copied on click** so it can be pasted anywhere (4 Marks)
-
-💡Hint: You can ask for Help from `ChatGPT` Mamma . Just copy the below prompt , generate answer. use it with your own way.
-
-```bash
-I have a card with some text and a button inside it. I want that when a user clicks the button, some specific text from the card is copied to the clipboard using JavaScript. Please provide the code and explain it step by step.
-```
-
-- After clicking on the **Call button**, the **exact time of the call** will be shown in the Call History section (3 Marks)
-
-💡Hint: Search Google with that below question
-
-```bash
-How to get current local time in js
-```
-
----
-
-## ⚙️ Technology Stack
-
-- HTML
-- CSS ( Vanilla , Tailwind CSS , DaisyUI , Others - wheatever you like )
-- JavaScript ( Vanilla only. No Framework / Library Allowed )
-
----
-
-## 📌 Rules
-
-- ✅ Minimum **5 meaningful commits** required
-- ❌ No Lorem Ipsum or dummy placeholder text. Use **relevant content only**
-
----
-
-## 🔗 What to Submit
-
-- 📂 **GitHub Repository**
-- 🌐 **Live Link**
-
----
-
-# Let's Code and Achieve your Dream 🎯
+stopPropagation() - It stop the event from bubbling up the DOM
+Example :
+* Prevent parent elements event handlers from running.
